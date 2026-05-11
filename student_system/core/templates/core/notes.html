@@ -1,0 +1,68 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="flex flex-col lg:flex-row gap-8">
+    
+    <!-- LEFT: Quick Add Note -->
+    <div class="lg:w-1/3">
+        <div class="glass p-8 rounded-3xl border border-amber-500/20 sticky top-8">
+            <h2 class="text-2xl font-bold mb-6 text-amber-400"><i class="fas fa-plus-circle mr-2"></i>New Secret Note</h2>
+            <form method="POST" class="space-y-4">
+                {% csrf_token %}
+                <input type="text" name="title" placeholder="Note Title" class="w-full bg-white/5 border border-white/10 p-3 rounded-xl outline-none focus:border-amber-500 text-white" required>
+                <textarea name="content" rows="5" placeholder="Write your secret here..." class="w-full bg-white/5 border border-white/10 p-3 rounded-xl outline-none focus:border-amber-500 text-white" required></textarea>
+                <input type="password" name="pin_code" maxlength="4" placeholder="4-Digit PIN Lock" class="w-full bg-white/5 border border-white/10 p-3 rounded-xl outline-none focus:border-amber-500 text-white" required>
+                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 py-3 rounded-xl font-bold transition-all shadow-lg shadow-amber-900/20">
+                    Secure & Save
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- RIGHT: The Vault -->
+    <div class="lg:w-2/3">
+        <h1 class="text-3xl font-bold mb-8">Secure Vault</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for note in notes %}
+            <div class="glass p-6 rounded-2xl border border-white/10 hover:border-amber-500/30 transition-all group">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="font-bold text-lg group-hover:text-amber-400 transition-colors">{{ note.title }}</h3>
+                    <i class="fas fa-lock text-amber-500/50"></i>
+                </div>
+                
+                <!-- Hidden Content Area -->
+                <div id="note-{{ note.id }}" class="hidden text-slate-300 text-sm leading-relaxed mb-4 p-3 bg-black/20 rounded-lg">
+                    {{ note.content }}
+                </div>
+
+                <div class="flex justify-between items-center mt-4 pt-4 border-t border-white/5">
+                    <span class="text-[10px] text-slate-500 uppercase">{{ note.created_at|date:"D, d M" }}</span>
+                    <button onclick="checkPin('{{ note.id }}', '{{ note.pin_code }}')" 
+                            id="btn-{{ note.id }}"
+                            class="text-amber-500 text-xs font-bold hover:underline">
+                        UNLOCK VIEW
+                    </button>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-full text-center py-20 glass rounded-3xl border-dashed border-white/10">
+                <i class="fas fa-user-secret text-5xl text-slate-700 mb-4"></i>
+                <p class="text-slate-500">Your vault is empty. No secrets yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+function checkPin(id, correctPin) {
+    const userPin = prompt("Enter PIN to access this note:");
+    if (userPin === correctPin) {
+        document.getElementById('note-' + id).classList.remove('hidden');
+        document.getElementById('btn-' + id).innerHTML = "<i class='fas fa-lock-open'></i> UNLOCKED";
+        document.getElementById('btn-' + id).onclick = null; // Disable further clicks
+    } else if (userPin !== null) {
+        alert("Incorrect PIN. Secure protocol engaged.");
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    
+    <!-- COLUMN 1: Job Market & Analysis -->
+    <div class="space-y-6">
+        <div class="glass p-8 rounded-3xl border border-blue-500/20">
+            <h2 class="text-2xl font-bold mb-6 text-blue-400"><i class="fas fa-briefcase mr-2"></i>Job Market Analysis</h2>
+            
+            <!-- Job Selection Form -->
+            <form method="POST" action="{% url 'resume_matcher' %}" class="space-y-4">
+                {% csrf_token %}
+                <select name="job_id" class="w-full bg-white/10 border border-white/10 p-4 rounded-xl text-white outline-none focus:border-blue-500">
+                    <option value="" disabled selected>-- Select a Professional Role --</option>
+                    {% for job in jobs %}
+                        <option value="{{ job.id }}" class="bg-slate-900">{{ job.title }}</option>
+                    {% endfor %}
+                </select>
+                
+                <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-xl font-bold transition-all">
+                    Analyze My Chances
+                </button>
+            </form>
+        </div>
+
+        <!-- Result Box (Only shows after clicking Analyze) -->
+        {% if selected_job %}
+        <div class="glass p-8 rounded-3xl border border-white/10 text-center animate-fade-in">
+            <h3 class="text-slate-400 uppercase text-sm font-bold tracking-widest">Selection Probability for {{ selected_job.title }}</h3>
+            <div class="text-6xl font-black my-4 {% if percent > 70 %}text-emerald-400{% else %}text-amber-400{% endif %}">
+                {{ percent }}%
+            </div>
+            
+            <div class="mt-6 text-left p-6 bg-white/5 rounded-2xl border border-white/10">
+                <h4 class="font-bold text-lg mb-2 text-white">Professional Advice</h4>
+                <p class="text-slate-300 text-sm mb-4 leading-relaxed">{{ advice }}</p>
+                
+                {% if missing %}
+                <div class="pt-4 border-t border-white/10">
+                    <p class="text-xs font-bold text-rose-400 uppercase mb-2">Enhance These Skills:</p>
+                    <div class="flex flex-wrap gap-2">
+                        {% for skill in missing %}
+                        <span class="bg-rose-500/10 text-rose-400 text-[10px] px-2 py-1 rounded-md border border-rose-500/20">
+                            {{ skill }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- COLUMN 2: My Skills Profile -->
+    <div class="space-y-6">
+        <div class="glass p-8 rounded-3xl border border-emerald-500/20">
+            <div class="flex items-center mb-6">
+                <i class="fas fa-user-astronaut text-emerald-400 text-2xl mr-3"></i>
+                <h2 class="text-2xl font-bold text-emerald-400">My Skill Profile</h2>
+            </div>
+            
+            <p class="text-sm text-slate-400 mb-6">Enter your technical and soft skills separated by commas. This database is used to match you with market jobs.</p>
+
+            <!-- Skills Update Form -->
+            <form method="POST" action="{% url 'update_skills' %}">
+                {% csrf_token %}
+                <textarea name="user_skills" 
+                          placeholder="e.g., Python, Django, HTML, CSS, REST API" 
+                          class="w-full bg-black/30 border border-white/10 p-5 rounded-xl text-emerald-100 outline-none focus:border-emerald-500 h-48 resize-none mb-4 font-mono">{{ user_skills }}</textarea>
+                
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 py-4 rounded-xl font-bold transition-all shadow-lg shadow-emerald-900/20">
+                    <i class="fas fa-save mr-2"></i> Save Profile Skills
+                </button>
+            </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

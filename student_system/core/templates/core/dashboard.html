@@ -1,0 +1,217 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<!-- HERO -->
+
+<div class="mb-12">
+
+    <h1 class="text-5xl font-black mb-3">
+        Welcome,
+        <span class="text-blue-400">
+            {{ user.username }}
+        </span>
+    </h1>
+
+    <p class="text-slate-400">
+        Your Smart Student Dashboard
+    </p>
+
+</div>
+
+<!-- STATS -->
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+
+    <div class="glass p-6 rounded-3xl border border-white/5">
+
+        <p class="text-slate-500 text-xs font-bold uppercase tracking-widest">
+            Pending Tasks
+        </p>
+
+        <h3 class="text-4xl font-black text-indigo-400">
+            {{ pending_tasks }}
+        </h3>
+
+    </div>
+
+    <div class="glass p-6 rounded-3xl border border-white/5">
+
+        <p class="text-slate-500 text-xs font-bold uppercase tracking-widest">
+            Secure Notes
+        </p>
+
+        <h3 class="text-4xl font-black text-amber-400">
+            {{ notes_count }}
+        </h3>
+
+    </div>
+
+    <div class="glass p-6 rounded-3xl border border-white/5">
+
+        <p class="text-slate-500 text-xs font-bold uppercase tracking-widest">
+            Career Match
+        </p>
+
+        <h3 class="text-4xl font-black text-emerald-400">
+            85%
+        </h3>
+
+    </div>
+
+</div>
+
+<!-- 4 MODULES -->
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+
+    <!-- Planner -->
+    <a
+        href="{% url 'study_planner' %}"
+        class="glass p-8 rounded-3xl border border-indigo-500/10 hover:bg-indigo-500/5 transition group"
+    >
+
+        <div class="flex flex-col items-center text-center">
+
+            <i class="fas fa-calendar-check text-4xl text-indigo-400 mb-5 group-hover:scale-110 transition"></i>
+
+            <h3 class="font-bold text-lg mb-2">
+                Study Planner
+            </h3>
+
+            <p class="text-sm text-slate-400">
+                Manage tasks and deadlines
+            </p>
+
+        </div>
+
+    </a>
+
+    <!-- Resume -->
+    <a
+        href="{% url 'resume_matcher' %}"
+        class="glass p-8 rounded-3xl border border-emerald-500/10 hover:bg-emerald-500/5 transition group"
+    >
+
+        <div class="flex flex-col items-center text-center">
+
+            <i class="fas fa-file-alt text-4xl text-emerald-400 mb-5 group-hover:scale-110 transition"></i>
+
+            <h3 class="font-bold text-lg mb-2">
+                Resume Matcher
+            </h3>
+
+            <p class="text-sm text-slate-400">
+                Match skills with jobs
+            </p>
+
+        </div>
+
+    </a>
+
+    <!-- Expenses -->
+    <a
+        href="{% url 'expenses' %}"
+        class="glass p-8 rounded-3xl border border-amber-500/10 hover:bg-amber-500/5 transition group"
+    >
+
+        <div class="flex flex-col items-center text-center">
+
+            <i class="fas fa-wallet text-4xl text-amber-400 mb-5 group-hover:scale-110 transition"></i>
+
+            <h3 class="font-bold text-lg mb-2">
+                Expense Tracker
+            </h3>
+
+            <p class="text-sm text-slate-400">
+                Track your spending
+            </p>
+
+        </div>
+
+    </a>
+
+    <!-- Notes -->
+    <a
+        href="{% url 'secure_notes' %}"
+        class="glass p-8 rounded-3xl border border-purple-500/10 hover:bg-purple-500/5 transition group"
+    >
+
+        <div class="flex flex-col items-center text-center">
+
+            <i class="fas fa-lock text-4xl text-purple-400 mb-5 group-hover:scale-110 transition"></i>
+
+            <h3 class="font-bold text-lg mb-2">
+                Secure Notes
+            </h3>
+
+            <p class="text-sm text-slate-400">
+                Store private notes safely
+            </p>
+
+        </div>
+
+    </a>
+
+</div>
+
+<!-- TASKS -->
+
+<div class="glass p-8 rounded-3xl border border-white/5">
+
+    <div class="flex justify-between items-center mb-6">
+
+        <h2 class="text-2xl font-bold">
+            Upcoming Tasks
+        </h2>
+
+        <a
+            href="{% url 'study_planner' %}"
+            class="text-sm text-blue-400 hover:underline"
+        >
+            View All
+        </a>
+
+    </div>
+
+    {% if tasks %}
+
+        <div class="space-y-4">
+
+            {% for task in tasks %}
+
+            <div class="bg-white/5 p-4 rounded-2xl flex justify-between items-center">
+
+                <div>
+
+                    <h3 class="font-bold">
+                        {{ task.title }}
+                    </h3>
+
+                    <p class="text-sm text-slate-400">
+                        {{ task.subject }}
+                    </p>
+
+                </div>
+
+                <span class="text-sm text-indigo-300">
+                    {{ task.due_date }}
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p class="text-slate-400">
+            No upcoming tasks available.
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

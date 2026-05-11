@@ -1,0 +1,71 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="grid grid-cols-1 gap-8">
+    
+    <!-- Professional Total Summary Card -->
+    <div class="glass p-8 rounded-3xl border border-emerald-500/30 flex justify-between items-center">
+        <div>
+            <p class="text-slate-400 text-sm uppercase font-bold tracking-wider">Total Money Used</p>
+            <h2 class="text-5xl font-black text-emerald-400 mt-2">₹{{ total_spent }}</h2>
+        </div>
+        <div class="h-20 w-20 bg-emerald-500/10 rounded-2xl flex items-center justify-center">
+            <i class="fas fa-chart-pie text-3xl text-emerald-500"></i>
+        </div>
+    </div>
+
+    <!-- The Add Expense Form (same as before) -->
+    <div class="glass p-8 rounded-3xl border border-white/10">
+        <h3 class="text-xl font-bold mb-6">Record New Expense</h3>
+        <form method="POST" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            {% csrf_token %}
+            <input type="text" name="title" placeholder="What did you buy?" class="bg-white/5 border border-white/10 p-3 rounded-xl text-white outline-none focus:border-emerald-500" required>
+            <input type="number" name="amount" placeholder="Amount (₹)" class="bg-white/5 border border-white/10 p-3 rounded-xl text-white outline-none focus:border-emerald-500" required>
+            <select name="category" class="bg-white/10 border border-white/10 p-3 rounded-xl text-white outline-none">
+                <option value="Food">Food</option>
+                <option value="Academics">Academics</option>
+                <option value="Transport">Transport</option>
+                <option value="Other">Other</option>
+            </select>
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 py-3 rounded-xl font-bold transition-all">Add Expense</button>
+        </form>
+    </div>
+    <div class="overflow-x-auto mt-10">
+    <table class="w-full text-left">
+        <thead>
+            <tr class="text-slate-400 border-b border-white/10">
+                <th class="pb-4">Date</th>
+                <th class="pb-4">Title</th>
+                <th class="pb-4">Category</th>
+                <th class="pb-4">Amount</th>
+                <th class="pb-4 text-center">Action</th> <!-- Added Action Header -->
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-white/5">
+            {% for expense in expenses %}
+            <tr>
+                <td class="py-4 text-slate-300">{{ expense.date }}</td>
+                <td class="py-4 font-medium">{{ expense.title }}</td>
+                <td class="py-4"><span class="bg-white/5 px-3 py-1 rounded-full text-xs uppercase">{{ expense.category }}</span></td>
+                <td class="py-4 text-emerald-400 font-bold">₹{{ expense.amount }}</td>
+                
+                <!-- Delete Button with Confirmation -->
+                <td class="py-4 text-center">
+                    <a href="{% url 'delete_expense' expense.id %}" 
+                       onclick="return confirm('Are you sure you want to delete this record?')"
+                       class="text-rose-500 hover:text-rose-400 transition-all">
+                        <i class="fas fa-trash-alt"></i>
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="py-10 text-center text-slate-500">No records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+    <!-- Table Section ... -->
+</div>
+{% endblock %}

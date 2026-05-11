@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | StudentOS</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        body{
+            background:
+            radial-gradient(circle at top left,#1e3a8a,#020617 40%);
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            font-family:Inter,sans-serif;
+        }
+
+        .glass{
+            background:rgba(255,255,255,.05);
+            backdrop-filter:blur(18px);
+            border:1px solid rgba(255,255,255,.08);
+            box-shadow:0 10px 40px rgba(0,0,0,.4);
+        }
+
+        .input-box{
+            transition:.35s;
+        }
+
+        .input-box:focus{
+            transform:scale(1.02);
+            box-shadow:0 0 20px rgba(59,130,246,.25);
+        }
+
+        .floating{
+            animation:floating 5s ease-in-out infinite;
+        }
+
+        @keyframes floating{
+            0%{transform:translateY(0px);}
+            50%{transform:translateY(-12px);}
+            100%{transform:translateY(0px);}
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Background Glow -->
+<div class="absolute top-0 left-0 w-96 h-96 bg-blue-600/20 blur-3xl rounded-full floating"></div>
+<div class="absolute bottom-0 right-0 w-96 h-96 bg-indigo-600/20 blur-3xl rounded-full floating"></div>
+
+<div class="glass w-full max-w-md p-10 rounded-[35px] relative z-10">
+
+    <!-- Logo -->
+    <div class="text-center mb-8">
+
+        <div class="w-24 h-24 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-[28px] mx-auto flex items-center justify-center text-4xl shadow-2xl shadow-blue-900/40">
+            <i class="fas fa-user-plus text-white"></i>
+        </div>
+
+        <h1 class="text-4xl font-black text-white mt-6">
+            STUDENT<span class="text-blue-400">OS</span>
+        </h1>
+
+        <p class="text-slate-400 mt-2">
+            Create your smart student account
+        </p>
+
+    </div>
+
+    <!-- Form -->
+    <form method="POST" class="space-y-5">
+
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div>
+
+            <label class="text-xs uppercase font-bold text-slate-500 ml-2">
+                Username
+            </label>
+
+            <div class="relative mt-2">
+
+                <i class="fas fa-user absolute left-4 top-4 text-slate-500"></i>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter username"
+                    class="input-box w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-white outline-none focus:border-blue-500"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <!-- Password -->
+        <div>
+
+            <label class="text-xs uppercase font-bold text-slate-500 ml-2">
+                Password
+            </label>
+
+            <div class="relative mt-2">
+
+                <i class="fas fa-lock absolute left-4 top-4 text-slate-500"></i>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password1"
+                    placeholder="Create strong password"
+                    class="input-box w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-14 text-white outline-none focus:border-blue-500"
+                    required
+                    onkeyup="checkStrength(this.value)"
+                >
+
+                <button
+                    type="button"
+                    onclick="togglePassword()"
+                    class="absolute right-4 top-4 text-slate-400 hover:text-white"
+                >
+                    <i id="eyeIcon" class="fas fa-eye"></i>
+                </button>
+
+            </div>
+
+            <!-- Strength -->
+            <div class="mt-4">
+
+                <div class="flex justify-between mb-2">
+
+                    <span class="text-[11px] uppercase font-bold text-slate-500">
+                        Password Strength
+                    </span>
+
+                    <span
+                        id="strength-text"
+                        class="text-[11px] font-bold text-rose-500 uppercase"
+                    >
+                        Weak
+                    </span>
+
+                </div>
+
+                <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden">
+
+                    <div
+                        id="strength-bar"
+                        class="h-full bg-rose-500 transition-all duration-500"
+                        style="width:10%"
+                    ></div>
+
+                </div>
+
+                <!-- Percentage -->
+                <div class="text-right mt-1">
+                    <span id="strength-percent"
+                    class="text-xs text-slate-400 font-bold">
+                        10%
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Confirm Password -->
+        <div>
+
+            <label class="text-xs uppercase font-bold text-slate-500 ml-2">
+                Confirm Password
+            </label>
+
+            <div class="relative mt-2">
+
+                <i class="fas fa-shield-alt absolute left-4 top-4 text-slate-500"></i>
+
+                <input
+                    type="password"
+                    name="password2"
+                    placeholder="Confirm password"
+                    class="input-box w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-white outline-none focus:border-blue-500"
+                    required
+                >
+
+            </div>
+
+        </div>
+
+        <!-- Submit -->
+        <button
+            type="submit"
+            class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 py-4 rounded-2xl text-white font-bold text-lg hover:scale-[1.02] transition-all duration-300 shadow-2xl shadow-blue-900/30"
+        >
+            Create Account
+        </button>
+
+    </form>
+
+    <!-- Login -->
+    <p class="text-center text-slate-400 mt-8">
+
+        Already have account?
+
+        <a
+            href="{% url 'login' %}"
+            class="text-blue-400 font-bold hover:underline"
+        >
+            Login
+        </a>
+
+    </p>
+
+</div>
+
+<script>
+
+function checkStrength(password){
+
+    let strength = 0;
+
+    let bar = document.getElementById("strength-bar");
+    let text = document.getElementById("strength-text");
+    let percent = document.getElementById("strength-percent");
+
+    if(password.length >= 8)
+        strength += 20;
+
+    if(password.match(/[a-z]/) &&
+       password.match(/[A-Z]/))
+        strength += 20;
+
+    if(password.match(/\d/))
+        strength += 20;
+
+    if(password.match(/[^a-zA-Z\d]/))
+        strength += 20;
+
+    if(password.length >= 12)
+        strength += 20;
+
+    bar.style.width = strength + "%";
+    percent.innerText = strength + "%";
+
+    if(strength <= 40){
+
+        bar.className =
+        "h-full bg-rose-500 transition-all duration-500";
+
+        text.innerText = "Weak";
+        text.className =
+        "text-[11px] font-bold text-rose-500 uppercase";
+
+    }
+
+    else if(strength <= 80){
+
+        bar.className =
+        "h-full bg-amber-500 transition-all duration-500";
+
+        text.innerText = "Medium";
+        text.className =
+        "text-[11px] font-bold text-amber-500 uppercase";
+
+    }
+
+    else{
+
+        bar.className =
+        "h-full bg-emerald-500 transition-all duration-500";
+
+        text.innerText = "Strong";
+        text.className =
+        "text-[11px] font-bold text-emerald-500 uppercase";
+
+    }
+
+}
+
+function togglePassword(){
+
+    let password =
+    document.getElementById("password");
+
+    let eye =
+    document.getElementById("eyeIcon");
+
+    if(password.type === "password"){
+
+        password.type = "text";
+
+        eye.classList.remove("fa-eye");
+        eye.classList.add("fa-eye-slash");
+
+    }
+
+    else{
+
+        password.type = "password";
+
+        eye.classList.remove("fa-eye-slash");
+        eye.classList.add("fa-eye");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

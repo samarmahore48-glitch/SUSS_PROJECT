@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | StudentOS</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+
+        body{
+            background:
+            radial-gradient(circle at top left,#1e3a8a,#0f172a 40%);
+            min-height:100vh;
+            overflow:hidden;
+            font-family:Inter,sans-serif;
+        }
+
+        .glass{
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(16px);
+            border:1px solid rgba(255,255,255,0.08);
+            box-shadow:0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .glow{
+            box-shadow:0 0 30px rgba(59,130,246,.35);
+        }
+
+        input{
+            transition:.3s;
+        }
+
+        input:focus{
+            transform:scale(1.02);
+        }
+
+    </style>
+</head>
+
+<body class="flex items-center justify-center p-6">
+
+<div class="absolute top-0 left-0 w-96 h-96 bg-blue-500/20 blur-3xl rounded-full"></div>
+<div class="absolute bottom-0 right-0 w-96 h-96 bg-indigo-500/20 blur-3xl rounded-full"></div>
+
+<div class="glass glow w-full max-w-md rounded-3xl p-10 relative z-10">
+
+    <div class="text-center mb-8">
+
+        <div class="w-20 h-20 rounded-3xl bg-blue-600 mx-auto flex items-center justify-center text-3xl mb-5">
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+
+        <h1 class="text-4xl font-black text-white">
+            STUDENT<span class="text-blue-400">OS</span>
+        </h1>
+
+        <p class="text-slate-400 mt-2">
+            Smart Student Utility Platform
+        </p>
+
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 p-3 rounded-xl mb-4 text-sm">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" class="space-y-5">
+
+        {% csrf_token %}
+
+        <div>
+            <label class="text-xs uppercase text-slate-400 font-bold ml-2">
+                Username
+            </label>
+
+            <div class="relative mt-2">
+                <i class="fas fa-user absolute left-4 top-4 text-slate-500"></i>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter username"
+                    class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-white outline-none focus:border-blue-500"
+                    required
+                >
+            </div>
+        </div>
+
+        <div>
+            <label class="text-xs uppercase text-slate-400 font-bold ml-2">
+                Password
+            </label>
+
+            <div class="relative mt-2">
+                <i class="fas fa-lock absolute left-4 top-4 text-slate-500"></i>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter password"
+                    class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 pl-12 pr-4 text-white outline-none focus:border-blue-500"
+                    required
+                >
+            </div>
+        </div>
+
+        <button
+            type="submit"
+            class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:scale-[1.02] transition-all py-4 rounded-2xl font-bold text-lg"
+        >
+            Login
+        </button>
+
+    </form>
+
+    <p class="text-center text-slate-400 mt-8">
+        Don't have an account?
+
+        <a href="{% url 'register' %}"
+        class="text-blue-400 font-bold hover:underline">
+            Create Account
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>
